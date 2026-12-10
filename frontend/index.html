@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Data Cleaning Tool</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div>
+
+            <h1>Data Cleaning Tool</h1>
+
+            <p>
+                Clean, validate and prepare your CSV data
+                with ease.
+            </p>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- UPLOAD -->
+
+    <section class="card upload-card">
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>Upload Dataset</h2>
+
+                <p>
+                    Upload a CSV file to get started.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="upload-area"
+            id="uploadArea"
+        >
+
+            <div class="upload-icon">
+                📂
+            </div>
+
+
+            <h3>
+                Drag & Drop your CSV file
+            </h3>
+
+
+            <p>
+                or
+            </p>
+
+
+            <label
+                for="fileInput"
+                class="upload-button"
+            >
+                Choose CSV File
+            </label>
+
+
+            <input
+                type="file"
+                id="fileInput"
+                accept=".csv"
+                hidden
+            >
+
+
+            <p
+                class="file-info"
+                id="fileInfo"
+            >
+                No file selected
+            </p>
+
+        </div>
+
+
+        <div
+            class="upload-actions"
+            id="uploadActions"
+        >
+
+            <button
+                class="secondary-button"
+                onclick="resetApplication()"
+            >
+                Reset Dataset
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- DATASET INFORMATION -->
+
+    <section
+        class="card"
+        id="datasetCard"
+        style="display: none;"
+    >
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>Current Dataset</h2>
+
+                <p>
+                    Information about the currently
+                    processed dataset.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="dataset-info">
+
+
+            <div class="info-box">
+
+                <span>File</span>
+
+                <strong id="fileName">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <span>Rows</span>
+
+                <strong id="rowCount">
+                    -
+                </strong>
+
+            </div>
+
+
+            <div class="info-box">
+
+                <span>Columns</span>
+
+                <strong id="columnCount">
+                    -
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="final-actions">
+
+            <button
+                class="preview-button"
+                onclick="previewCurrent()"
+            >
+                👁 Preview Current
+            </button>
+
+
+            <button
+                class="download-button"
+                onclick="downloadFinalCSV()"
+            >
+                ⬇ Download Final CSV
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- OPERATIONS -->
+
+    <section
+        class="card"
+        id="operationsCard"
+        style="display: none;"
+    >
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>Data Cleaning Operations</h2>
+
+                <p>
+                    Operations are applied sequentially
+                    to the current dataset.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="operations-grid">
+
+
+            <button
+                class="operation-button"
+                onclick="runOperation('remove-duplicates')"
+            >
+
+                <span class="operation-icon">
+                    🧹
+                </span>
+
+                <strong>
+                    Remove Duplicates
+                </strong>
+
+                <small>
+                    Remove duplicate rows
+                </small>
+
+            </button>
+
+
+
+            <button
+                class="operation-button"
+                onclick="runOperation('handle-missing-values')"
+            >
+
+                <span class="operation-icon">
+                    🔧
+                </span>
+
+                <strong>
+                    Handle Missing Values
+                </strong>
+
+                <small>
+                    Fill missing numeric and categorical values
+                </small>
+
+            </button>
+
+
+
+            <button
+                class="operation-button"
+                onclick="runOperation('remove-empty-rows')"
+            >
+
+                <span class="operation-icon">
+                    🗑️
+                </span>
+
+                <strong>
+                    Remove Empty Rows
+                </strong>
+
+                <small>
+                    Remove rows containing missing values
+                </small>
+
+            </button>
+
+
+
+            <button
+                class="operation-button"
+                onclick="runOperation('remove-empty-columns')"
+            >
+
+                <span class="operation-icon">
+                    📊
+                </span>
+
+                <strong>
+                    Remove Empty Columns
+                </strong>
+
+                <small>
+                    Remove completely empty columns
+                </small>
+
+            </button>
+
+
+
+            <button
+                class="operation-button"
+                onclick="runOperation('convert-data-types')"
+            >
+
+                <span class="operation-icon">
+                    🔄
+                </span>
+
+                <strong>
+                    Convert Data Types
+                </strong>
+
+                <small>
+                    Automatically detect numeric and date columns
+                </small>
+
+            </button>
+
+
+
+            <button
+                class="operation-button"
+                onclick="runOperation('trim-spaces')"
+            >
+
+                <span class="operation-icon">
+                    ✂️
+                </span>
+
+                <strong>
+                    Trim Spaces
+                </strong>
+
+                <small>
+                    Remove unwanted spaces from text
+                </small>
+
+            </button>
+
+
+
+            <button
+                class="operation-button"
+                onclick="runOperation('standardize-text')"
+            >
+
+                <span class="operation-icon">
+                    🔤
+                </span>
+
+                <strong>
+                    Standardize Text
+                </strong>
+
+                <small>
+                    Normalize text capitalization
+                </small>
+
+            </button>
+
+
+
+            <button
+                class="operation-button"
+                onclick="runOperation('remove-outliers')"
+            >
+
+                <span class="operation-icon">
+                    📉
+                </span>
+
+                <strong>
+                    Remove Outliers
+                </strong>
+
+                <small>
+                    Remove numerical outliers using IQR
+                </small>
+
+            </button>
+
+
+
+            <button
+                class="operation-button validation-button"
+                onclick="validateCurrentData()"
+            >
+
+                <span class="operation-icon">
+                    ✅
+                </span>
+
+                <strong>
+                    Validate Data
+                </strong>
+
+                <small>
+                    Check missing values, duplicates and types
+                </small>
+
+            </button>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- LOADING -->
+
+    <div
+        id="loading"
+        class="loading"
+    >
+
+        <div class="spinner"></div>
+
+        <p>
+            Processing dataset...
+        </p>
+
+    </div>
+
+
+
+    <!-- OPERATION RESULT -->
+
+    <section
+        class="card"
+        id="resultCard"
+        style="display: none;"
+    >
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>Latest Operation</h2>
+
+            </div>
+
+        </div>
+
+
+        <div id="resultContent"></div>
+
+    </section>
+
+
+
+    <!-- HISTORY -->
+
+    <section
+        class="card"
+        id="historyCard"
+        style="display: none;"
+    >
+
+        <div class="section-title">
+
+            <div>
+
+                <h2>Processing History</h2>
+
+                <p>
+                    Preview or download any processed version.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div id="historyContent"></div>
+
+    </section>
+
+
+
+    <!-- PREVIEW -->
+
+    <div
+        class="modal"
+        id="previewModal"
+    >
+
+        <div class="modal-content">
+
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h2 id="previewTitle">
+                        Dataset Preview
+                    </h2>
+
+                    <p id="previewInfo">
+                        First 20 rows
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="close-button"
+                    onclick="closePreview()"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div
+                class="preview-container"
+                id="previewContent"
+            ></div>
+
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+<script
+    src="/static/script.js"
+></script>
+
+
+</body>
+
+</html>
